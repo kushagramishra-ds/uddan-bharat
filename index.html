@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UDAAN BHARAT — Integrated Digital Governance & Interdepartmental Coordination Platform. Connecting Departments. Empowering Citizens. Building a Smarter India.">
+    <meta name="keywords" content="Digital India, Smart City, Governance, UDAAN BHARAT, Government, Citizen Services">
+    <title>UDAAN BHARAT | उड़ान भारत — Digital Governance Platform</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/map.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <div id="app">
+
+        <!-- ============================================================ -->
+        <!-- LANDING PAGE                                                  -->
+        <!-- ============================================================ -->
+        <section id="landing-page">
+            <!-- Landing Nav -->
+            <nav class="landing-nav">
+                <div class="landing-nav-brand">
+                    <div class="brand-emblem">🇮🇳</div>
+                    <div class="brand-text-group">
+                        <span class="brand-name">UDAAN <span class="brand-accent">BHARAT</span></span>
+                        <span class="brand-hindi">उड़ान भारत</span>
+                    </div>
+                </div>
+                <div class="landing-nav-links" id="landing-nav-links">
+                    <a href="#features" class="nav-link" data-en="Features" data-hi="विशेषताएं">Features</a>
+                    <a href="#departments-section" class="nav-link" data-en="Departments" data-hi="विभाग">Departments</a>
+                    <a href="#transparency" class="nav-link" data-en="Transparency" data-hi="पारदर्शिता">Transparency</a>
+                    <a href="javascript:void(0)" class="nav-link" onclick="UdaanApp.showPage('auth','citizen')" data-en="Citizen Portal" data-hi="नागरिक पोर्टल">Citizen Portal</a>
+                    <a href="javascript:void(0)" class="btn btn-primary btn-glow" onclick="UdaanApp.showPage('auth','department')" data-en="Department Login" data-hi="विभाग लॉगिन">Department Login</a>
+                    <button class="btn btn-icon lang-toggle" onclick="UdaanApp.toggleLang()" title="हिंदी / English">
+                        <span class="lang-indicator" id="landing-lang">EN</span>
+                    </button>
+                </div>
+                <button class="mobile-menu-btn" onclick="UdaanApp.toggleMobileMenu()" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="hero-bg">
+                    <div class="hero-orb orb-saffron"></div>
+                    <div class="hero-orb orb-green"></div>
+                    <div class="hero-orb orb-blue"></div>
+                    <div class="hero-particles" id="hero-particles"></div>
+                    <div class="hero-grid-overlay"></div>
+                </div>
+                <div class="hero-content">
+                    <div class="hero-badge fade-in">
+                        <span class="badge-pulse"></span>
+                        <span data-en="🚀 Digital India Initiative" data-hi="🚀 डिजिटल इंडिया पहल">🚀 Digital India Initiative</span>
+                    </div>
+                    <h1 class="hero-title slide-up">
+                        <span class="title-line" data-en="Connecting Departments." data-hi="विभागों को जोड़ना।">Connecting Departments.</span>
+                        <span class="title-line title-accent" data-en="Empowering Citizens." data-hi="नागरिकों को सशक्त बनाना।">Empowering Citizens.</span>
+                        <span class="title-line" data-en="Building a Smarter India." data-hi="एक स्मार्ट भारत का निर्माण।">Building a Smarter India.</span>
+                    </h1>
+                    <p class="hero-subtitle slide-up anim-delay-1" data-en="An AI-powered integrated governance platform that digitally connects government departments and empowers citizens with transparent, efficient public services." data-hi="एक AI-संचालित एकीकृत शासन मंच जो सरकारी विभागों को डिजिटल रूप से जोड़ता है और नागरिकों को पारदर्शी, कुशल सार्वजनिक सेवाओं से सशक्त बनाता है।">
+                        An AI-powered integrated governance platform that digitally connects government departments and empowers citizens with transparent, efficient public services.
+                    </p>
+                    <div class="hero-actions slide-up anim-delay-2">
+                        <button class="btn btn-primary btn-lg btn-glow" onclick="UdaanApp.showPage('auth','citizen')">
+                            <span data-en="Citizen Portal" data-hi="नागरिक पोर्टल">Citizen Portal</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <button class="btn btn-outline-light btn-lg" onclick="UdaanApp.showPage('auth','department')">
+                            <span data-en="Department Login" data-hi="विभाग लॉगिन">Department Login</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Hero Stats -->
+                <div class="hero-stats slide-up anim-delay-3">
+                    <div class="hero-stat glass">
+                        <span class="hero-stat-value counter" data-target="12">0</span>
+                        <span class="hero-stat-label" data-en="Departments Connected" data-hi="विभाग जुड़े">Departments Connected</span>
+                    </div>
+                    <div class="hero-stat glass">
+                        <span class="hero-stat-value counter" data-target="1247">0</span>
+                        <span class="hero-stat-label" data-en="Complaints Resolved" data-hi="शिकायतें हल">Complaints Resolved</span>
+                    </div>
+                    <div class="hero-stat glass">
+                        <span class="hero-stat-value counter" data-target="89">0</span>
+                        <span class="hero-stat-label" data-en="Active Projects" data-hi="सक्रिय परियोजनाएं">Active Projects</span>
+                    </div>
+                    <div class="hero-stat glass">
+                        <span class="hero-stat-value"><span class="counter" data-target="98">0</span>%</span>
+                        <span class="hero-stat-label" data-en="Citizen Satisfaction" data-hi="नागरिक संतुष्टि">Citizen Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <section class="landing-section" id="features">
+                <div class="section-header">
+                    <span class="section-tag" data-en="PLATFORM CAPABILITIES" data-hi="प्लेटफ़ॉर्म क्षमताएं">PLATFORM CAPABILITIES</span>
+                    <h2 class="section-title" data-en="Powerful Features for Smart Governance" data-hi="स्मार्ट शासन के लिए शक्तिशाली विशेषताएं">Powerful Features for Smart Governance</h2>
+                    <p class="section-subtitle" data-en="Everything needed to streamline interdepartmental coordination and citizen services" data-hi="अंतर-विभागीय समन्वय और नागरिक सेवाओं को सुव्यवस्थित करने के लिए सब कुछ">Everything needed to streamline interdepartmental coordination and citizen services</p>
+                </div>
+                <div class="features-grid" id="features-grid">
+                    <!-- Populated by app.js -->
+                </div>
+            </section>
+
+            <!-- Departments Section -->
+            <section class="landing-section landing-section-alt" id="departments-section">
+                <div class="section-header">
+                    <span class="section-tag" data-en="CONNECTED NETWORK" data-hi="जुड़ा नेटवर्क">CONNECTED NETWORK</span>
+                    <h2 class="section-title" data-en="Departments Working Together" data-hi="विभाग मिलकर काम कर रहे हैं">Departments Working Together</h2>
+                </div>
+                <div class="departments-grid" id="departments-grid">
+                    <!-- Populated by app.js -->
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="landing-section" id="how-it-works">
+                <div class="section-header">
+                    <span class="section-tag" data-en="HOW IT WORKS" data-hi="यह कैसे काम करता है">HOW IT WORKS</span>
+                    <h2 class="section-title" data-en="Simple, Transparent, Efficient" data-hi="सरल, पारदर्शी, कुशल">Simple, Transparent, Efficient</h2>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card glass fade-in-up">
+                        <div class="step-number">01</div>
+                        <div class="step-icon">📝</div>
+                        <h3 data-en="Report or Plan" data-hi="रिपोर्ट करें या योजना बनाएं">Report or Plan</h3>
+                        <p data-en="Citizens report issues or departments plan projects through the unified platform." data-hi="नागरिक समस्याओं की रिपोर्ट करते हैं या विभाग एकीकृत मंच के माध्यम से परियोजनाओं की योजना बनाते हैं।">Citizens report issues or departments plan projects through the unified platform.</p>
+                    </div>
+                    <div class="step-card glass fade-in-up anim-delay-1">
+                        <div class="step-number">02</div>
+                        <div class="step-icon">🤖</div>
+                        <h3 data-en="AI Routes & Detects" data-hi="AI रूट और पहचान करता है">AI Routes & Detects</h3>
+                        <p data-en="AI automatically routes complaints, detects conflicts, and identifies overlapping projects." data-hi="AI स्वचालित रूप से शिकायतों को रूट करता है, संघर्षों का पता लगाता है, और ओवरलैपिंग परियोजनाओं की पहचान करता है।">AI automatically routes complaints, detects conflicts, and identifies overlapping projects.</p>
+                    </div>
+                    <div class="step-card glass fade-in-up anim-delay-2">
+                        <div class="step-number">03</div>
+                        <div class="step-icon">🤝</div>
+                        <h3 data-en="Departments Coordinate" data-hi="विभाग समन्वय करते हैं">Departments Coordinate</h3>
+                        <p data-en="Affected departments receive NOC requests, chat, share documents, and coordinate schedules." data-hi="प्रभावित विभागों को NOC अनुरोध मिलते हैं, चैट करते हैं, दस्तावेज़ साझा करते हैं, और शेड्यूल समन्वय करते हैं।">Affected departments receive NOC requests, chat, share documents, and coordinate schedules.</p>
+                    </div>
+                    <div class="step-card glass fade-in-up anim-delay-3">
+                        <div class="step-number">04</div>
+                        <div class="step-icon">✅</div>
+                        <h3 data-en="Track & Resolve" data-hi="ट्रैक और हल करें">Track & Resolve</h3>
+                        <p data-en="Citizens track progress in real-time. Projects complete efficiently without duplication or delays." data-hi="नागरिक वास्तविक समय में प्रगति को ट्रैक करते हैं। परियोजनाएं दोहराव या देरी के बिना कुशलता से पूरी होती हैं।">Citizens track progress in real-time. Projects complete efficiently without duplication or delays.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="landing-cta">
+                <div class="cta-bg">
+                    <div class="cta-orb cta-orb-1"></div>
+                    <div class="cta-orb cta-orb-2"></div>
+                </div>
+                <div class="cta-content">
+                    <h2 data-en="Ready to Transform Governance?" data-hi="शासन बदलने के लिए तैयार?">Ready to Transform Governance?</h2>
+                    <p data-en="Join UDAAN BHARAT today and be part of India's digital governance revolution." data-hi="आज ही UDAAN BHARAT से जुड़ें और भारत की डिजिटल शासन क्रांति का हिस्सा बनें।">Join UDAAN BHARAT today and be part of India's digital governance revolution.</p>
+                    <div class="cta-actions">
+                        <button class="btn btn-primary btn-lg btn-glow" onclick="UdaanApp.showPage('auth','citizen')">
+                            <span data-en="Get Started Now" data-hi="अभी शुरू करें">Get Started Now</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer class="landing-footer">
+                <div class="footer-top">
+                    <div class="footer-brand">
+                        <div class="brand-emblem">🇮🇳</div>
+                        <span class="brand-name">UDAAN BHARAT</span>
+                        <p data-en="An initiative under Digital India Programme" data-hi="डिजिटल इंडिया कार्यक्रम के तहत एक पहल">An initiative under Digital India Programme</p>
+                    </div>
+                    <div class="footer-links-group">
+                        <div class="footer-col">
+                            <h4 data-en="Platform" data-hi="प्लेटफ़ॉर्म">Platform</h4>
+                            <a href="#features" data-en="Features" data-hi="विशेषताएं">Features</a>
+                            <a href="#departments-section" data-en="Departments" data-hi="विभाग">Departments</a>
+                            <a href="#how-it-works" data-en="How it Works" data-hi="यह कैसे काम करता है">How it Works</a>
+                        </div>
+                        <div class="footer-col">
+                            <h4 data-en="Resources" data-hi="संसाधन">Resources</h4>
+                            <a href="#" data-en="Documentation" data-hi="प्रलेखन">Documentation</a>
+                            <a href="#" data-en="API" data-hi="API">API</a>
+                            <a href="#" data-en="Support" data-hi="सहायता">Support</a>
+                        </div>
+                        <div class="footer-col">
+                            <h4 data-en="Legal" data-hi="कानूनी">Legal</h4>
+                            <a href="#" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a>
+                            <a href="#" data-en="Terms of Service" data-hi="सेवा की शर्तें">Terms of Service</a>
+                            <a href="#" data-en="RTI" data-hi="RTI">RTI</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>© 2026 UDAAN BHARAT — Government of India | <span data-en="Ministry of Electronics & Information Technology" data-hi="इलेक्ट्रॉनिक्स और सूचना प्रौद्योगिकी मंत्रालय">Ministry of Electronics & Information Technology</span></p>
+                </div>
+            </footer>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- AUTH PAGE                                                      -->
+        <!-- ============================================================ -->
+        <section id="auth-page" style="display:none">
+            <div class="auth-bg">
+                <div class="auth-orb auth-orb-1"></div>
+                <div class="auth-orb auth-orb-2"></div>
+            </div>
+            <div class="auth-container">
+                <div class="auth-card glass">
+                    <button class="auth-back" onclick="UdaanApp.showPage('landing')">
+                        ← <span data-en="Back" data-hi="वापस">Back</span>
+                    </button>
+                    <div class="auth-header">
+                        <div class="brand-emblem">🇮🇳</div>
+                        <h2>UDAAN <span class="brand-accent">BHARAT</span></h2>
+                        <p class="auth-role-label" id="auth-role-label" data-en="Citizen Portal" data-hi="नागरिक पोर्टल">Citizen Portal</p>
+                    </div>
+
+                    <!-- Auth Tabs -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" data-tab="login" onclick="Auth.switchTab('login')" data-en="Login" data-hi="लॉगिन">Login</button>
+                        <button class="auth-tab" data-tab="signup" onclick="Auth.switchTab('signup')" data-en="Sign Up" data-hi="साइन अप">Sign Up</button>
+                        <div class="auth-tab-indicator"></div>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="login-form" class="auth-form" onsubmit="Auth.handleLogin(event)">
+                        <div class="form-group">
+                            <label class="form-label" data-en="Email or Phone" data-hi="ईमेल या फोन">Email or Phone</label>
+                            <input type="text" class="form-input" id="login-email" placeholder="Enter email or phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-en="Password" data-hi="पासवर्ड">Password</label>
+                            <input type="password" class="form-input" id="login-password" placeholder="Enter password" required>
+                        </div>
+                        <div class="form-group" id="dept-select-group" style="display:none">
+                            <label class="form-label" data-en="Department" data-hi="विभाग">Department</label>
+                            <select class="form-select" id="login-department">
+                                <option value="" data-en="-- Select Department --" data-hi="-- विभाग चुनें --">-- Select Department --</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full btn-glow" data-en="Login" data-hi="लॉगिन">Login</button>
+                    </form>
+
+                    <!-- Signup Form -->
+                    <form id="signup-form" class="auth-form" style="display:none" onsubmit="Auth.handleSignup(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" data-en="Full Name" data-hi="पूरा नाम">Full Name</label>
+                                <input type="text" class="form-input" id="signup-name" placeholder="Enter full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" data-en="Phone" data-hi="फोन">Phone</label>
+                                <input type="tel" class="form-input" id="signup-phone" placeholder="Enter phone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-en="Email" data-hi="ईमेल">Email</label>
+                            <input type="email" class="form-input" id="signup-email" placeholder="Enter email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-en="Password" data-hi="पासवर्ड">Password</label>
+                            <input type="password" class="form-input" id="signup-password" placeholder="Create password" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" data-en="Address" data-hi="पता">Address</label>
+                            <textarea class="form-textarea" id="signup-address" placeholder="Enter your address" rows="2"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg btn-full btn-glow" data-en="Create Account" data-hi="खाता बनाएं">Create Account</button>
+                    </form>
+
+                    <!-- Quick Demo -->
+                    <div class="auth-divider">
+                        <span data-en="Quick Demo Access" data-hi="त्वरित डेमो">Quick Demo Access</span>
+                    </div>
+                    <div class="quick-access">
+                        <button class="btn btn-glass" onclick="Auth.quickLogin('citizen')">👤 <span data-en="Citizen" data-hi="नागरिक">Citizen</span></button>
+                        <button class="btn btn-glass" onclick="Auth.quickLogin('department')">🏛️ <span data-en="Officer" data-hi="अधिकारी">Officer</span></button>
+                        <button class="btn btn-glass" onclick="Auth.quickLogin('admin')">⚙️ <span data-en="Admin" data-hi="प्रशासक">Admin</span></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================ -->
+        <!-- MAIN APPLICATION                                               -->
+        <!-- ============================================================ -->
+        <div id="main-app" style="display:none">
+            <!-- Top Navigation -->
+            <nav id="main-nav" class="main-nav">
+                <div class="nav-left">
+                    <button class="btn btn-icon sidebar-toggle" onclick="UdaanApp.toggleSidebar()" aria-label="Toggle Sidebar">
+                        <span class="hamburger"><span></span><span></span><span></span></span>
+                    </button>
+                    <a class="nav-brand" href="javascript:void(0)" onclick="UdaanApp.navigate('dashboard')">
+                        <span class="brand-emblem-sm">🇮🇳</span>
+                        <span class="brand-name-sm">UDAAN <span class="brand-accent">BHARAT</span></span>
+                    </a>
+                </div>
+                <div class="nav-center">
+                    <div class="nav-search">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" class="search-input" id="global-search" placeholder="Search projects, complaints, departments..." data-en-placeholder="Search projects, complaints, departments..." data-hi-placeholder="परियोजनाओं, शिकायतों, विभागों को खोजें...">
+                    </div>
+                </div>
+                <div class="nav-right">
+                    <button class="btn btn-icon" onclick="UdaanApp.toggleLang()" title="Language Toggle">
+                        <span class="lang-indicator" id="app-lang-indicator">EN</span>
+                    </button>
+                    <button class="btn btn-icon emergency-trigger" onclick="Emergency.quickReport()" title="Emergency">
+                        🚨
+                    </button>
+                    <button class="btn btn-icon notif-trigger" onclick="Notifications.togglePanel()" title="Notifications">
+                        🔔<span class="notif-badge" id="notif-count">3</span>
+                    </button>
+                    <div class="user-profile" id="user-profile" onclick="UdaanApp.toggleUserMenu()">
+                        <div class="user-avatar" id="user-avatar">👤</div>
+                        <div class="user-info">
+                            <span class="user-name" id="nav-user-name">User</span>
+                            <span class="user-role" id="nav-user-role">Citizen</span>
+                        </div>
+                        <span class="dropdown-arrow">▾</span>
+                    </div>
+                    <!-- User Dropdown -->
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div class="dropdown-user-header" id="dropdown-user-header"></div>
+                        <a class="dropdown-item" onclick="UdaanApp.toggleUserMenu()">👤 <span data-en="Profile" data-hi="प्रोफ़ाइल">Profile</span></a>
+                        <a class="dropdown-item" onclick="UdaanApp.toggleTheme(); UdaanApp.toggleUserMenu()">🌙 <span data-en="Toggle Theme" data-hi="थीम बदलें">Toggle Theme</span></a>
+                        <a class="dropdown-item" onclick="UdaanApp.toggleLang(); UdaanApp.toggleUserMenu()">🌐 <span data-en="Language" data-hi="भाषा">Language</span></a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item dropdown-item-danger" onclick="Auth.logout()">🚪 <span data-en="Logout" data-hi="लॉगआउट">Logout</span></a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Sidebar -->
+            <aside id="sidebar" class="sidebar">
+                <div class="sidebar-nav" id="sidebar-nav">
+                    <!-- Populated dynamically based on user role -->
+                </div>
+                <div class="sidebar-footer">
+                    <div class="sidebar-version">v1.0.0 — UDAAN BHARAT</div>
+                </div>
+            </aside>
+
+            <!-- Main Content Area -->
+            <main id="page-content" class="page-content">
+                <!-- Each module renders its content here -->
+            </main>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- MODAL OVERLAY                                                  -->
+        <!-- ============================================================ -->
+        <div id="modal-overlay" class="modal-overlay" style="display:none" onclick="UdaanApp.handleModalClick(event)">
+            <div class="modal-container" id="modal-container">
+                <!-- Dynamic modal content -->
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TOAST CONTAINER                                                -->
+        <!-- ============================================================ -->
+        <div id="toast-container" class="toast-container"></div>
+
+        <!-- ============================================================ -->
+        <!-- NOTIFICATION PANEL                                             -->
+        <!-- ============================================================ -->
+        <div id="notification-panel" class="notification-panel">
+            <div class="notif-header">
+                <h3 data-en="Notifications" data-hi="सूचनाएं">Notifications</h3>
+                <button class="btn btn-sm btn-ghost" onclick="Notifications.markAllRead()" data-en="Mark all read" data-hi="सभी पढ़ें">Mark all read</button>
+            </div>
+            <div class="notif-tabs">
+                <button class="notif-tab active" data-filter="all" onclick="Notifications.filter('all')" data-en="All" data-hi="सभी">All</button>
+                <button class="notif-tab" data-filter="unread" onclick="Notifications.filter('unread')" data-en="Unread" data-hi="अपठित">Unread</button>
+                <button class="notif-tab" data-filter="urgent" onclick="Notifications.filter('urgent')" data-en="Urgent" data-hi="अत्यावश्यक">Urgent</button>
+            </div>
+            <div class="notif-list" id="notif-list">
+                <!-- Populated by notifications.js -->
+            </div>
+        </div>
+
+    </div><!-- /app -->
+
+    <!-- ============================================================ -->
+    <!-- SCRIPTS (order matters — data first, then app, then features) -->
+    <!-- ============================================================ -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/complaints.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/noc.js"></script>
+    <script src="js/conflict.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/analytics.js"></script>
+    <script src="js/ai-routing.js"></script>
+    <script src="js/emergency.js"></script>
+</body>
+</html>
